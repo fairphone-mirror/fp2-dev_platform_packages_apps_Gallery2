@@ -89,6 +89,7 @@ public class ColorChooser implements Control {
             }
         });
 
+        selectColor(mButton[0], 0);
     }
 
     public void setColorSet(int[] basColors) {
