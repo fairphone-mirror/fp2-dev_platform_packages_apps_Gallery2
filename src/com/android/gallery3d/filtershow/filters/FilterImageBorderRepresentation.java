@@ -74,7 +74,11 @@ public class FilterImageBorderRepresentation extends FilterRepresentation {
 
     @Override
     public int getTextId() {
-        return R.string.none;
+        int textId = super.getTextId();
+        if (textId == 0) {
+            return R.string.none;
+        }
+        return textId;
     }
 
     public boolean allowsSingleInstanceOnly() {

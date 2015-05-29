@@ -328,4 +328,15 @@
     <!-- Label for exif tags in the information panel [CHAR LIMIT=50] -->
     <string name="filtershow_exif_copyright">Copyright</string>
 
+    <string name="border_name_0">"Frame 1"</string>
+    <string name="border_name_1">"Frame 2"</string>
+    <string name="border_name_2">"Frame 3"</string>
+    <string name="border_name_3">"Frame 4"</string>
+    <string name="border_name_4">"Frame 5"</string>
+    <string name="border_name_5">"Frame 6"</string>
+    <string name="border_name_6">"Frame 7"</string>
+    <string name="border_name_7">"Frame 8"</string>
+    <string name="border_name_8">"Frame 9"</string>
+    <string name="border_name_9">"Frame 10"</string>
+    <string name="border_name_10">"Frame 11"</string>
 </resources>

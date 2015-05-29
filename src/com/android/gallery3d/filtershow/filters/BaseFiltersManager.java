@@ -178,6 +178,7 @@ public abstract class BaseFiltersManager implements FiltersManagerInterface {
         // The "no border" implementation
         int i = 0;
         FilterRepresentation rep = new FilterImageBorderRepresentation(0);
+        rep.setTextId(R.string.none);
         mBorders.add(rep);
 
         // Regular borders
@@ -185,40 +186,51 @@ public abstract class BaseFiltersManager implements FiltersManagerInterface {
 
 
         rep = new FilterImageBorderRepresentation(R.drawable.filtershow_border_4x5);
+        rep.setTextId(R.string.border_name_0);
         borderList.add(rep);
 
         rep = new FilterImageBorderRepresentation(R.drawable.filtershow_border_brush);
+        rep.setTextId(R.string.border_name_1);
         borderList.add(rep);
 
         rep = new FilterImageBorderRepresentation(R.drawable.filtershow_border_grunge);
+        rep.setTextId(R.string.border_name_2);
         borderList.add(rep);
 
         rep = new FilterImageBorderRepresentation(R.drawable.filtershow_border_sumi_e);
+        rep.setTextId(R.string.border_name_3);
         borderList.add(rep);
 
         rep = new FilterImageBorderRepresentation(R.drawable.filtershow_border_tape);
+        rep.setTextId(R.string.border_name_4);
         borderList.add(rep);
 
         rep = new FilterColorBorderRepresentation(Color.BLACK, mImageBorderSize, 0);
+        rep.setTextId(R.string.border_name_5);
         borderList.add(rep);
 
         rep = new FilterColorBorderRepresentation(Color.BLACK, mImageBorderSize,
                 mImageBorderSize);
+        rep.setTextId(R.string.border_name_6);
         borderList.add(rep);
 
         rep = new FilterColorBorderRepresentation(Color.WHITE, mImageBorderSize, 0);
+        rep.setTextId(R.string.border_name_7);
         borderList.add(rep);
 
         rep = new FilterColorBorderRepresentation(Color.WHITE, mImageBorderSize,
                 mImageBorderSize);
+        rep.setTextId(R.string.border_name_8);
         borderList.add(rep);
 
         int creamColor = Color.argb(255, 237, 237, 227);
         rep = new FilterColorBorderRepresentation(creamColor, mImageBorderSize, 0);
+        rep.setTextId(R.string.border_name_9);
         borderList.add(rep);
 
         rep = new FilterColorBorderRepresentation(creamColor, mImageBorderSize,
                 mImageBorderSize);
+        rep.setTextId(R.string.border_name_10);
         borderList.add(rep);
 
         for (FilterRepresentation filter : borderList) {
