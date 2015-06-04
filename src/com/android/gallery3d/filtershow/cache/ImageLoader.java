@@ -89,7 +89,11 @@ public final class ImageLoader {
         }
         int index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
         cursor.moveToFirst();
-        return cursor.getString(index);
+        try {
+            return cursor.getString(index);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     /**
