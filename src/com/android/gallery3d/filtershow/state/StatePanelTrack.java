@@ -111,6 +111,7 @@ public class StatePanelTrack extends LinearLayout implements PanelTrack {
         if (mCurrentSelectedView == null) {
             return;
         }
+        if (mAdapter == null) return;
         int pos = findChild(mCurrentSelectedView);
         if (pos != -1) {
             mAdapter.insert(new State(mCurrentSelectedView.getState()), pos);
@@ -134,6 +135,7 @@ public class StatePanelTrack extends LinearLayout implements PanelTrack {
 
     public void setAdapter(StateAdapter adapter) {
         mAdapter = adapter;
+        if (mAdapter == null) return;
         mAdapter.registerDataSetObserver(mObserver);
         mAdapter.setOrientation(getOrientation());
         fillContent(false);
@@ -154,6 +156,7 @@ public class StatePanelTrack extends LinearLayout implements PanelTrack {
         if (!animate) {
             this.setLayoutTransition(null);
         }
+        if (mAdapter == null) return;
         int n = mAdapter.getCount();
         for (int i = 0; i < getChildCount(); i++) {
             StateView child = (StateView) getChildAt(i);
@@ -279,6 +282,7 @@ public class StatePanelTrack extends LinearLayout implements PanelTrack {
     }
 
     public void checkEndState() {
+        if (mAdapter == null) return;
         mTouchPoint = null;
         mTouchTime = 0;
         if (mExited || mCurrentView.getBackgroundAlpha() < mDeleteSlope) {
