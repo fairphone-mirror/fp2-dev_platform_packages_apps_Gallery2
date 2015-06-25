@@ -951,6 +951,11 @@ public class FilterShowActivity extends FragmentActivity implements OnItemClickL
             getContentResolver().insert(uri, values);
         }
         setResult(RESULT_OK, new Intent().setData(saveUri));
+        // hideSavingProgress();
+        // finish();
+    }
+
+    public void finishActivity(){
         hideSavingProgress();
         finish();
     }
@@ -1398,7 +1403,12 @@ public class FilterShowActivity extends FragmentActivity implements OnItemClickL
             int bucketId = GalleryUtils.getBucketId(saveDir.getPath());
             String albumName = LocalAlbum.getLocalizedName(getResources(), bucketId, null);
             showSavingProgress(albumName);
-            mImageShow.saveImage(this, null);
+            // mImageShow.saveImage(this, null);
+            File dest = SaveImage.getNewFile(this, mSelectedImageUri);
+            Intent processIntent = ProcessingService.getSaveIntent(this, MasterImage
+                    .getImage().getPreset(), dest, mSelectedImageUri, mSelectedImageUri,
+                    true, 90, 1f, true);
+            startService(processIntent);
         } else {
             done();
         }
