@@ -977,6 +977,12 @@ public class PhotoDataAdapter implements PhotoPage.Model {
                 if (mActiveEnd > mSize) mActiveEnd = mSize;
             }
 
+            // indexHint has not been updated after last item is deleted sometimes,
+            // and indexHint needs to be limited to [0, mSize) in fact.
+            if (mSize > 0 && info.indexHint >= mSize) {
+                info.indexHint = mSize - 1;
+            }
+
             mCurrentIndex = info.indexHint;
             updateSlidingWindow();
 
