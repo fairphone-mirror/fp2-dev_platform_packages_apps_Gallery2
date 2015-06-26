@@ -262,6 +262,9 @@ public class ProcessingService extends Service {
     public void updateProgress(int max, int current) {
         mBuilder.setProgress(max, current, false);
         mNotifyMgr.notify(mNotificationId, mBuilder.build());
+        if (current == SaveImage.MAX_PROCESSING_STEPS && mFiltershowActivity != null) {
+             mFiltershowActivity.finishActivity();
+         }
     }
 
     public void completePreviewSaveImage(Uri result, boolean exit) {
@@ -291,6 +294,7 @@ public class ProcessingService extends Service {
         } else if (exit || mFiltershowActivity.isSimpleEditAction()) {
             // terminate now
             mFiltershowActivity.completeSaveImage(result);
+            mFiltershowActivity.finishActivity();
         }
     }
 

@@ -271,12 +271,15 @@ public class SaveImage {
         OutputStream s = null;
         try {
             s = exif.getExifWriterStream(file.getAbsolutePath());
-            image.compress(Bitmap.CompressFormat.JPEG,
+            ret = image.compress(Bitmap.CompressFormat.JPEG,
                     (jpegCompressQuality > 0) ? jpegCompressQuality : 1, s);
+            if (!ret) {
+                file.delete();
+            }
             s.flush();
             s.close();
             s = null;
-            ret = true;
+            // ret = true;
         } catch (FileNotFoundException e) {
             Log.w(LOGTAG, "File not found: " + file.getAbsolutePath(), e);
         } catch (IOException e) {
