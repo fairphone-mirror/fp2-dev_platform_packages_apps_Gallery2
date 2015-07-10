@@ -22,7 +22,7 @@ public class IntentHelper {
 
     public static Intent getCameraIntent(Context context) {
         return new Intent(Intent.ACTION_MAIN)
-            .setClassName("com.android.camera2", "com.android.camera.CameraLauncher");
+            .setClassName("com.google.android.GoogleCamera", "com.android.camera.CameraLauncher");
     }
 
     public static Intent getGalleryIntent(Context context) {
