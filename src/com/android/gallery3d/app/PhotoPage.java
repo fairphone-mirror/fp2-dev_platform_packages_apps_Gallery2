@@ -1314,8 +1314,11 @@ public abstract class PhotoPage extends ActivityState implements
             mActionBar.disableAlbumModeMenu(true);
         }
         onCommitDeleteImage();
-        mMenuExecutor.pause();
-        if (mMediaSet != null) mMediaSet.clearDeletion();
+       mMenuExecutor.pause();
+       if (mMediaSet != null){
+            mMediaSet.clearDeletion();
+            mMediaSet.reload();
+        }
     }
 
     @Override
