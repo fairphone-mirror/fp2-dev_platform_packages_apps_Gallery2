@@ -206,7 +206,7 @@ public final class GalleryActivity extends AbstractGalleryActivity implements On
                 Path albumPath = dm.getDefaultSetOf(itemPath);
 
                 data.putString(PhotoPage.KEY_MEDIA_ITEM_PATH, itemPath.toString());
-                data.putBoolean(PhotoPage.KEY_READONLY, true);
+                //data.putBoolean(PhotoPage.KEY_READONLY, true);
 
                 // TODO: Make the parameter "SingleItemOnly" public so other
                 //       activities can reference it.
