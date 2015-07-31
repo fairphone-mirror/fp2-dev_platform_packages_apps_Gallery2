@@ -745,6 +745,7 @@ public class AlbumPage extends ActivityState implements GalleryActionBar.Cluster
         public void onLoadingFinished(boolean loadingFailed) {
             clearLoadingBit(BIT_LOADING_RELOAD);
             mLoadingFailed = loadingFailed;
+            mSlotView.invalidate();
             showSyncErrorIfNecessary(loadingFailed);
         }
     }
