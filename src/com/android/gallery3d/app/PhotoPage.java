@@ -900,6 +900,7 @@ public abstract class PhotoPage extends ActivityState implements
             data.putString(AlbumPage.KEY_PARENT_MEDIA_PATH,
                     mActivity.getDataManager().getTopSetPath(
                             DataManager.INCLUDE_ALL));
+            data.remove(KEY_MEDIA_ITEM_PATH);
             mActivity.getStateManager().switchState(this, AlbumPage.class, data);
         } else {
             GalleryUtils.startGalleryActivity(mActivity);
