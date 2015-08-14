@@ -60,6 +60,7 @@ public class UpdatePreviewTask extends ProcessingTask {
         if (renderingPreset != null) {
             mPreviewPipeline.compute(buffer, renderingPreset, 0);
             // set the preset we used in the buffer for later inspection UI-side
+            if (buffer.getProducer() == null) return null;
             buffer.getProducer().setPreset(renderingPreset);
             buffer.getProducer().sync();
             buffer.swapProducer(); // push back the result
