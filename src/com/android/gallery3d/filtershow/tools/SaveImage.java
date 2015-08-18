@@ -367,7 +367,7 @@ public class SaveImage {
                     ContentValues values = getContentValues(mContext, mSelectedImageUri, mDestinationFile, time);
                     Object result = mContext.getContentResolver().insert(
                             Images.Media.EXTERNAL_CONTENT_URI, values);
-
+                    savedUri = (Uri) result;
                 }
             } else {
                 Object xmp = getPanoramaXMPData(newSourceUri, preset);
