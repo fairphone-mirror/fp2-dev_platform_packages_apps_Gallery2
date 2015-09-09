@@ -74,6 +74,7 @@ public class HistogramView extends View {
     }
 
     public void setBitmap(Bitmap bitmap) {
+        if (bitmap == null) return;
         mBitmap = bitmap.copy(Bitmap.Config.ARGB_8888, true);
         new ComputeHistogramTask().execute(mBitmap);
     }
