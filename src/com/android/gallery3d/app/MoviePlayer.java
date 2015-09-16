@@ -116,6 +116,14 @@ public class MoviePlayer implements
         }
     };
 
+    public boolean isPlaying() {
+        if (mVideoView != null) {
+            return mVideoView.isPlaying();
+        } else {
+            return false;
+        }
+    }
+
     public MoviePlayer(View rootView, final MovieActivity movieActivity,
             Uri videoUri, Bundle savedInstance, boolean canReplay) {
         mContext = movieActivity.getApplicationContext();
@@ -380,6 +388,11 @@ public class MoviePlayer implements
             playVideo();
         }
     }
+    public void onMoviePlayPause() {
+        if (mVideoView.isPlaying()) {
+            pauseVideo();
+        }
+    }
 
     @Override
     public void onSeekStart() {
@@ -549,4 +562,5 @@ class Bookmarker {
         }
         return null;
     }
+
 }
